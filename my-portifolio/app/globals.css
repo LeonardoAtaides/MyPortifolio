@@ -57,6 +57,37 @@ body {
   will-change: transform;
 }
 
+@keyframes snowflake-fall {
+  0% {
+    transform: translateY(-10vh);
+  }
+  100% {
+    transform: translateY(110vh);
+  }
+}
+
+@keyframes snowflake-sway {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(20px);
+  }
+}
+
+.snowflake-fall {
+  animation-name: snowflake-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.snowflake-sway {
+  animation-name: snowflake-sway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
 
 ::-webkit-scrollbar {
   width: 8px;

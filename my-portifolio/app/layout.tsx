@@ -3,6 +3,7 @@ import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers"
 import { LanguageProvider } from "./context/language";
+import Snowfall from "./components/snowfall";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -24,6 +25,7 @@ export default function RootLayout({
             {children}
           </LanguageProvider>
         </Providers>
+        <Snowfall />
       </body>
     </html>
   );
