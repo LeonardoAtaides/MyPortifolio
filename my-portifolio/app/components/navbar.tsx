@@ -5,6 +5,7 @@ import { Sun, Globe, Moon, Menu, X } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useLanguage } from "@/app/context/language"
 import { translations } from "@/lib/translations"
+import { isChristmasSeason } from "@/lib/christmas"
 
 export default function Navbar() {
   const [openLang, setOpenLang] = useState(false)
@@ -25,6 +26,10 @@ export default function Navbar() {
     setIsMenuOpen(false)
   }
 
+  const logoSrc = isChristmasSeason(new Date())
+    ? "/assets/Logo_Natalino.png"
+    : "/assets/Logo.png"
+
   return (
     <header className="fixed top-0 left-0 right-0 z-40 w-full transition-colors duration-300" style={{
             backgroundColor: theme === "dark" ? "#000" : "var(--bg)",
@@ -33,7 +38,7 @@ export default function Navbar() {
         {/* Logo*/}
         <a href="#" className="z-50">
           <img
-            src="/assets/Logo.png"
+            src={logoSrc}
             alt="Logo"
             className="w-[50px] h-auto  sm:w-[54px] sm:h-[41px]"
           />
