@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { isChristmasSeason } from "@/lib/christmas"
 
 interface Snowflake {
   id: number
@@ -10,10 +11,6 @@ interface Snowflake {
   fallDelay: number
   swayDuration: number
   opacity: number
-}
-
-function isChristmasSeason(date: Date) {
-  return date.getMonth() === 11 && date.getDate() <= 26
 }
 
 export default function Snowfall() {

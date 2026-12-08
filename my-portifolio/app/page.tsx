@@ -20,7 +20,7 @@ export default function Home() {
     <main className="min-h-screen w-full  text-white z-10">
     <StarBackground />
       {showIntro && (
-        <div className="fixed inset-0 z-50">
+        <div className="fixed inset-0 z-[1000]">
           <Intro onFinish={handleIntroFinish} />
         </div>
       )}
